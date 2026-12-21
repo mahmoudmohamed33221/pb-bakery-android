@@ -27,15 +27,8 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASS: ${{ secrets.KEY_PASSWORD }}
         run: |
-          echo "$KEYSTORE_B64" | grep -v -- '-----' | tr -d ' \r\n' | base64 -d > release.jks
-          echo "--- فحص المفتاح (بيظهر الأسماء الموجودة بس) ---"
-          keytool -list -keystore release.jks -storepass "$KS_PASS" | grep -iE "Keystore type|Your keystore|PrivateKeyEntry|trustedCertEntry"
-          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
           UNSIGNED=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
-          $BT/zipalign -p -f 4 "$UNSIGNED" aligned.apk
-          $BT/apksigner sign --ks release.jks --ks-pass env:KS_PASS --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASS --out pb-bakery.apk aligned.apk
-          $BT/apksigner verify pb-bakery.apk
-          rm release.jks
+          bash scripts/sign-apk.sh "$UNSIGNED" pb-bakery.apk
       - uses: actions/upload-artifact@v4
         with: { name: pb-bakery-apk, path: pb-bakery.apk }
       - uses: softprops/action-gh-release@v2
