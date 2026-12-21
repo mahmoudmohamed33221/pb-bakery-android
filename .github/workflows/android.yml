@@ -31,7 +31,7 @@ jobs:
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
           UNSIGNED=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
           $BT/zipalign -p -f 4 "$UNSIGNED" aligned.apk
-          $BT/apksigner sign --ks release.jks --ks-pass env:KS_PASS --key-alias "$KEY_ALIAS" --key-pass env:KEY_PASS --out pb-bakery.apk aligned.apk
+          $BT/apksigner sign --ks release.jks --ks-pass env:KS_PASS --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASS --out pb-bakery.apk aligned.apk
           $BT/apksigner verify pb-bakery.apk
           rm release.jks
       - uses: actions/upload-artifact@v4
