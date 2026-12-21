@@ -182,8 +182,10 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}summary:bef
 /* ===== الاستيكر: الاسم فوق الباركود بخط خفيف ===== */
 .pv .pn,.lab .ln{display:block;font-size:12px;font-weight:600;color:#666;line-height:1.3;margin-bottom:2px;overflow-wrap:anywhere}
 .lab .cd{color:#333;display:block;text-align:center;width:100%}.pv .pn,.lab .ln{text-align:center;width:100%}.lab,.pv{text-align:center}
-#pa{position:fixed;inset:0;z-index:70;background:rgba(20,8,3,.65);display:flex;align-items:center;justify-content:center;padding:14px}
-#pa .go{margin-bottom:8px}
+#plist .row{padding:10px 0}
+#plist .row.sub{margin-inline-start:12px;padding-inline-start:10px;border-inline-start:4px solid var(--honey);background:var(--tint);border-radius:0 12px 12px 0;margin-bottom:4px;padding-inline-end:8px}
+.grow{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:start;padding:13px 4px;background:none;border:0;border-bottom:1.5px solid var(--line);border-radius:0;box-shadow:none}
+.grow b{display:block;font-size:17px;font-weight:800}.grow small{font-weight:700}.grow i{font-style:normal;font-size:18px;color:var(--crust);transition:transform .2s}.grow.open i{transform:rotate(180deg)}
 #perL small{display:block;font-size:12px;font-weight:600;margin-top:4px;line-height:1.5}
 </style>
 <script>
@@ -203,7 +205,7 @@ document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),
 <div class="seg" id="sseg"><button data-act="gk" data-id="piece">أصناف بالقطعة</button><button data-act="gk" data-id="weight">أصناف بالكيلو</button></div><div class="tiles" id="tiles"></div><div id="cart"></div><details class="man"><summary>إضافة يدوية (من غير كود)</summary><div class="chips" id="cS"></div><input id="sA" inputmode="decimal" placeholder="السعر بالجنيه"><input id="sN" placeholder="تفاصيل (اختياري)"><button data-act="add" style="width:100%;margin-bottom:8px">＋ ضيف على الفاتورة</button></details><input id="sT" inputmode="decimal" placeholder="بقشيش لو العميل سابه (اختياري)"><button class="go" data-act="s" id="sGo">سجّل الطلب</button></div><div class="box"><h2>مبيعات اليوم <span id="hS"></span></h2><div id="lS"></div></div></section>
 <section class="tab" data-tab="x" hidden><div class="box"><h2>مصروف جديد</h2><div class="chips" id="cX"></div><input id="xA" inputmode="decimal" placeholder="المبلغ بالجنيه"><input id="xN" placeholder="جبت إيه بالظبط؟"><small>الفلوس طلعت منين؟</small><div class="chips" id="cSrc"></div><button class="go" data-act="x">سجّل المصروف</button></div><div class="box"><h2>مصاريف اليوم <span id="hX"></span></h2><div id="lX"></div></div></section>
 <section class="tab" data-tab="d" hidden><div class="box"><h2>دين جديد علينا</h2><input id="dW" placeholder="اسم صاحب الفلوس"><input id="dA" inputmode="decimal" placeholder="المبلغ بالجنيه"><input id="dR" placeholder="سبب السلف"><small>الفلوس دي راحت فين؟</small><div class="chips" id="cD"></div><button class="go" data-act="debt">سجّل الدين</button></div><div class="box"><h2>ورقة المديونية <span id="tD"></span></h2><div id="lD"></div></div><div class="box"><h2>سداد اليوم</h2><div id="lP"></div></div></section>
-<section class="tab" data-tab="p" hidden><div class="box noprint"><button class="go" data-act="pn">＋ إضافة صنف جديد</button></div><div class="box noprint"><h2>الأصناف</h2><div class="seg" id="pseg"><button data-act="pgk" data-id="piece">أصناف بالقطعة</button><button data-act="pgk" data-id="weight">أصناف بالكيلو</button></div><div class="tiles" id="ptiles"></div></div></section>
+<section class="tab" data-tab="p" hidden><div class="box noprint"><button class="go" data-act="pn">＋ إضافة صنف جديد</button></div><div class="box noprint"><h2>الأصناف</h2><div class="seg" id="pseg"><button data-act="pgk" data-id="piece">أصناف بالقطعة</button><button data-act="pgk" data-id="weight">أصناف بالكيلو</button></div><div id="plist"></div></div></section>
 <section class="tab" data-tab="r" hidden><section class="loaf"><span id="lbl">المفروض في الدرج دلوقتي</span><span class="big" id="net">0</span>
 <div class="stats"><div><small>الفكة</small><strong id="tF">0</strong></div><div><small>البيع</small><strong id="tS">0</strong></div><div><small>بقشيش</small><strong id="tT">0</strong></div><div><small>مصروف</small><strong id="tX">0</strong></div></div></section>
 <div class="box"><div class="line"><input id="fA" inputmode="decimal" placeholder="فكة خدتها من المعلم"><button data-act="f">سجّل الفكة</button></div><button class="go" data-act="rev">راجع الحساب مع المعلم</button>
@@ -224,7 +226,6 @@ document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),
 <div class="line"><button data-act="pmx">إلغاء</button><button class="go" data-act="pa">حفظ المنتج</button></div><button id="pdel" data-act="delp" data-id="" hidden style="width:100%">مسح الصنف</button></div></div></div>
 <div id="chs" hidden><div class="sheetp"><h2 id="chN"></h2><div id="chB"></div><div class="chtot" id="chT"></div><div class="line"><button data-act="chx">إلغاء</button><button class="go" data-act="chok">تمام</button></div></div></div>
 <div id="gp" hidden><div class="pmb"><div class="qh"><div><b id="gpN"></b><small>اختار الحجم أو النوع</small></div><button class="ib" data-act="gpx" aria-label="إغلاق">✕</button></div><div id="gpB"></div></div></div>
-<div id="pa" hidden><div class="pmb"><div class="qh"><div><b id="paN"></b><small id="paS"></small></div><button class="ib" data-act="pax" aria-label="إغلاق">✕</button></div><div id="paB"></div></div></div>
 <div id="iv" hidden><div class="pmb"><div class="qh"><div><b id="ivN"></b><small id="ivD"></small></div><button class="ib" data-act="ivx" aria-label="إغلاق">✕</button></div><div id="ivB"></div><button id="ivDel" data-act="del" data-id="" style="width:100%;margin-top:10px">مسح الفاتورة</button></div></div>
 <div id="psheet"><div class="sheet" id="sheet"></div></div>
 <div id="toast" role="status" hidden></div>
@@ -252,7 +253,7 @@ let stream,scanOn=false,lastC='',lastT=0;
 const TIERS=[125,250,500,750,1000],WN={125:'تمن كيلو',250:'ربع كيلو',500:'نص كيلو',750:'كيلو إلا ربع',1000:'كيلو',1250:'كيلو وربع',1500:'كيلو ونص',1750:'2 كيلو إلا ربع',2000:'2 كيلو'};
 const wl=g=>WN[g]||(g<1000?g+' جم':g%1000?Math.floor(g/1000)+' كيلو و'+g%1000+' جم':g/1000+' كيلو');
 const isW=p=>p.kind==='weight'||p.kind==='mix',wp=(p,g)=>p.tiers&&p.tiers[g]>0?+p.tiers[g]:Math.round((p.ppk||p.price)*g/10)/100,pl=p=>isW(p)?fmt(p.ppk||p.price)+' ج/كيلو':p.per>1?fmt(p.price)+' ج لكل '+p.per+' قطعة':fmt(p.price)+' ج',pu=p=>p.price/Math.max(1,p.per||1);
-let ch=null,editMode=false,pmk=null,pme=null,grp=null,pgrp='piece',INVN={},roiT,AC;
+let ch=null,editMode=false,pmk=null,pme=null,grp=null,pgrp='piece',pexp=new Set(),INVN={},roiT,AC;
 const C128='212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112'.split(' ').map(s=>[...s].map(Number));
 function bc128(t){const v=[104];for(const c of t){const k=c.charCodeAt(0)-32;if(k>=0&&k<=94)v.push(k)}let s=104;for(let i=1;i<v.length;i++)s+=i*v[i];v.push(s%103,106);const m=[];v.forEach(x=>C128[x].forEach(n=>m.push(n)));return m}
 function bcSvg(code){const m=bc128(code),Q=10;let x=Q,d='',b=true;m.forEach(n=>{if(b)d+=`M${x} 0h${n}v40h-${n}z`;x+=n;b=!b});return `<svg viewBox="0 0 ${x+Q} 40" shape-rendering="crispEdges"><path d="${d}"/></svg>`}
@@ -274,7 +275,7 @@ function pcPrice(p,q){return Math.round(p.price*q/Math.max(1,p.per||1)*100)/100}
 function groups(k){const m=new Map();products.filter(p=>k==='weight'?isW(p):!isW(p)).forEach(p=>{const key=gkey(p);if(!m.has(key))m.set(key,{key,name:gname(p),list:[]});m.get(key).list.push(p)});return[...m.values()]}
 function tileHTML(k,act){const L=groups(k);return L.length?L.map(g=>{const one=g.list.length===1,p=g.list[0],out=g.list.every(x=>trk(x)&&(STK[x.id]||0)<=0);return `<button class="tile${out?' out':''}" data-act="${act}" data-id="${esc(g.key)}"><b>${esc(one?p.name:g.name)}</b><small>${one?esc(pl(p)):g.list.length+(g.list.length<11?' أنواع':' نوع')}</small></button>`}).join(''):'<small style="grid-column:1/-1">مفيش أصناف في القائمة دي لسه.</small>'}
 function tilesUI(){document.querySelectorAll('#sseg button').forEach(b=>b.classList.toggle('on',b.dataset.id===grp));$('tiles').innerHTML=grp?tileHTML(grp,'gt'):'';
-  document.querySelectorAll('#pseg button').forEach(b=>b.classList.toggle('on',b.dataset.id===pgrp));$('ptiles').innerHTML=tileHTML(pgrp,'pgt')}
+  document.querySelectorAll('#pseg button').forEach(b=>b.classList.toggle('on',b.dataset.id===pgrp));$('plist').innerHTML=plistHTML(pgrp)}
 function gpOpen(g,a='gv'){$('gpN').textContent=g.name;$('gpB').innerHTML=g.list.map(p=>`<button class="vr" data-act="${a}" data-id="${esc(p.id)}"><b>${esc(p.name)}</b><small>${esc(pl(p))}${trk(p)?'، باقي '+sf(p,STK[p.id]||0):''}</small></button>`).join('');$('gp').hidden=false}
 function matches(v){const q=nz(v);if(!q)return[];const ws=q.split(/\s+/);return products.filter(p=>p.code.toLowerCase().includes(q)||ws.every(w=>nz(p.name).includes(w)))}
 function sgUI(){const v=$('cI').value;if(!v.trim()){$('sg').hidden=true;return}const r=matches(v);$('sg').innerHTML=r.length?r.map(p=>`<button class="sgi" data-act="sp" data-id="${esc(p.id)}"><b>${esc(p.name)}</b><small>${esc(pl(p))}، ${esc(p.code)}</small></button>`).join(''):'<small class="sgn">مفيش صنف بالاسم أو الكود ده</small>';$('sg').hidden=false}
@@ -322,8 +323,10 @@ async function scanStart(){if(scanOn)return;try{stream=await navigator.mediaDevi
   const t=Date.now();if(c){const hold=c===lastC&&t-lastT<900;lastC=c;lastT=t;if(!hold)byCode(c,true)}setTimeout(tick,100)};tick()}
 function scanStop(){scanOn=false;stream&&stream.getTracks().forEach(t=>t.stop());$('scn').hidden=true;cartUI();$('cart').scrollIntoView({block:'center'})}
 function prodUI(){tilesUI()}
-function paOpen(p){$('paN').textContent=p.name;$('paS').textContent=pl(p)+'، '+p.code+(trk(p)?'، باقي '+sf(p,STK[p.id]||0)+(p.cap!=null?' من '+sf(p,p.cap):''):'');
-  $('paB').innerHTML=`<button class="go" data-act="pe" data-id="${esc(p.id)}">تعديل الصنف</button><button class="vr" data-act="pr" data-id="${esc(p.id)}" style="align-items:center"><b>الاستيكرات والباركود</b><small>طباعة أو إرسال على واتساب</small></button>`;$('pa').hidden=false}
+function prow(p,sub){return `<div class="row${sub?' sub':''}"><div>${esc(p.name)}<small>${esc(pl(p))}، ${esc(p.code)}${trk(p)?'، باقي '+sf(p,STK[p.id]||0)+(p.cap!=null?' من '+sf(p,p.cap):''):''}</small></div><button class="ib" data-act="pe" data-id="${esc(p.id)}" aria-label="تعديل">${IC.pen}</button><button class="ib" data-act="pr" data-id="${esc(p.id)}" aria-label="باركود">${IC.qr}</button></div>`}
+function plistHTML(k){const L=groups(k);if(!L.length)return '<small>مفيش أصناف في القائمة دي لسه.</small>';
+  return L.map(g=>{if(g.list.length===1)return prow(g.list[0]);const n=g.list.length,open=pexp.has(g.key);
+    return `<button class="grow${open?' open':''}" data-act="pgt" data-id="${esc(g.key)}"><span><b>${esc(g.name)}</b><small>${n} ${n<11?'أصناف':'صنف'}</small></span><i>▾</i></button>`+(open?g.list.map(p=>prow(p,1)).join(''):'')}).join('')}
 function pmForm(p){const w=pmk==='weight';$('perL').hidden=w;$('pPer').value=p&&p.per>1?p.per:1;$('tiers').hidden=!w;$('tiers').open=false;$('pPL').textContent=w?'سعر الكيلو بالجنيه':'السعر بالجنيه';$('pQL').textContent=w?'الكمية المتاحة بالكيلو (اختياري)':'عدد القطع المتاحة (اختياري)';$('pN').placeholder=w?'مثال: بقسماط':'مثال: فطيرة صغيرة';
   if(p){$('pN').value=p.name;$('pP').value=p.ppk||p.price;$('pQ').value=trk(p)?(w?(STK[p.id]||0)/1000:(STK[p.id]||0)):'';TIERS.forEach(g=>$('t'+g).value=w?wp(p,g):'')}}
 function pmOpen(edit){const p=edit?products.find(x=>x.id===edit):null;pme=p?p.id:null;pmk=p?(isW(p)?'weight':'piece'):null;$('pmT').textContent=p?'تعديل الصنف':'إضافة صنف جديد';$('pm1').hidden=!!p;$('pm2').hidden=!p;$('pdel').hidden=!p;$('pdel').dataset.id=p?p.id:'';
@@ -393,9 +396,7 @@ document.addEventListener('click',async ev=>{
  if(act==='nav'){document.querySelectorAll('.tab').forEach(s=>s.hidden=s.dataset.tab!==id);document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('on',n===b));id==='s'?scrollTo(0,0):document.querySelector('.tab:not([hidden])').scrollIntoView()}
  else if(act==='gk'){grp=grp===id?null:id;tilesUI()}
  else if(act==='pgk'){pgrp=id;tilesUI()}
- else if(act==='pgt'){const g=groups(pgrp).find(x=>x.key===id);if(g)g.list.length===1?paOpen(g.list[0]):gpOpen(g,'pgv')}
- else if(act==='pgv'){const p=products.find(x=>x.id===id);$('gp').hidden=true;if(p)paOpen(p)}
- else if(act==='pax')$('pa').hidden=true;
+ else if(act==='pgt'){pexp.has(id)?pexp.delete(id):pexp.add(id);tilesUI()}
  else if(act==='gt'){const g=groups(grp).find(x=>x.key===id);if(g)g.list.length===1?openCh(g.list[0]):gpOpen(g)}
  else if(act==='gv'){const p=products.find(x=>x.id===id);$('gp').hidden=true;if(p)openCh(p)}
  else if(act==='gpx')$('gp').hidden=true;
@@ -405,7 +406,7 @@ document.addEventListener('click',async ev=>{
  else if(act==='scan')scanStart();
  else if(act==='scx')scanStop();
  else if(act==='pt'){const p=products.find(x=>x.id===id);if(p)byCode(p.code)}
- else if(act==='pr'){$('pa').hidden=true;sel=id;sheet()}
+ else if(act==='pr'){sel=id;sheet()}
  else if(act==='prt')print();
  else if(act==='qx'){sel=null;sheet()}
  else if(act==='qc'){$('pC').value=Math.max(1,Math.min(200,(Math.floor(+num($('pC').value))||1)+(+id)));sheet()}
@@ -426,7 +427,7 @@ document.addEventListener('click',async ev=>{
  else if(act==='wsc'){try{const r=await navigator.contacts.select(['tel'],{multiple:false});if(r&&r[0]&&r[0].tel&&r[0].tel[0]){$('wN').value=r[0].tel[0];shareQ(wnum(r[0].tel[0]))}}catch{toast('جهات الاتصال مش متاحة هنا. اضغط «ابعت الصورة» واختار الشخص من واتساب.')}}
  else if(act==='pn')pmOpen();
  else if(act==='pk'){pmk=id;pmForm(null);$('pm1').hidden=true;$('pm2').hidden=false}
- else if(act==='pe'){$('pa').hidden=true;pmOpen(id)}
+ else if(act==='pe')pmOpen(id);
  else if(act==='pmx')pmClose();
  else if(act==='pa'){const w=pmk==='weight',price=num($('pP').value),name=$('pN').value.trim();if(!name||!(price>0))return toast('اكتب الاسم والسعر');
   const qs=$('pQ').value.trim(),tr=qs!=='',qv=tr?num(qs):0;if(tr&&!(qv>=0))return toast('اكتب الكمية صح أو سيبها فاضية');
